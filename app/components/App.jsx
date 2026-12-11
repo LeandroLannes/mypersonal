@@ -165,7 +165,7 @@ const HISTORICO_PESO_INICIAL = [
 ];
 
 const CICLO_INICIO = new Date('2026-12-20T00:00:00');
-const CICLO_SEMANAS = 8;
+const CICLO_SEMANAS = 11; // 8 semanas efetivas + ~3 de festas/férias com menos treino
 
 const dateKey = (d = new Date()) => {
   const year = d.getFullYear();
