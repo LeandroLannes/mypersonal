@@ -11,7 +11,8 @@ const C = {
   danger: '#EF4444', warn: '#F59E0B',
 };
 
-const SPLIT = {
+// Série anterior (por dia da semana): mantida só para mostrar nomes no histórico
+const SPLIT_ANTERIOR = {
   domingo:  { nome: 'Pernas A', titulo: 'Quadríceps + core', subtitulo: 'Corretiva — lado esquerdo', cor: C.accent,
     exercicios: [
       { id: 'leg_press_uni_90', nome: 'Leg press unilateral sentado 90°', series: '3x6-8/perna +1 esq', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º · +1 série só esq (RIR 1)' },
@@ -85,9 +86,68 @@ const SPLIT = {
   },
 };
 
+// Série atual: 4 treinos em sequência (superior/inferior), sem dia fixo da semana
+const SPLIT = {
+  supA: { nome: 'Sup A', titulo: 'Peito e costas + braços', subtitulo: 'Braços: esquerdo primeiro', cor: C.orange,
+    exercicios: [
+      { id: 'supino_reto_maq_uni', nome: 'Supino reto em máquina unilateral', series: '3x6-8', rir: '2/1/1', descanso: '3min', principal: true, falha: 'Braços juntos, cada lado no seu peso' },
+      { id: 'remada_t_pb', nome: 'Remada T c/ apoio no peito', series: '3x6-8', rir: '2/1/1', descanso: '2-3min', principal: true, falha: '' },
+      { id: 'supino_incl_smith_pb', nome: 'Supino inclinado no Smith ~30°', series: '3x6-8', rir: '2/1/1', descanso: '2-3min', principal: true, falha: '' },
+      { id: 'puxada_pronada_pb', nome: 'Puxada alta pronada', series: '3x6-8', rir: '2/1/1', descanso: '2-3min', principal: true, falha: '' },
+      { id: 'elev_lat_maquina', nome: 'Elevação lateral na máquina', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
+      { id: 'rosca_bayesian_pb', nome: 'Rosca Bayesian unilateral no cabo', series: '2x6-8/braço +1 esq', rir: '1/0', descanso: '90s', principal: false, falha: 'ESQ 1º · +1 série só esq · última à falha' },
+      { id: 'triceps_uni_polia', nome: 'Tríceps unilateral na polia', series: '2x6-8/braço +1 esq', rir: '1/0', descanso: '90s', principal: false, falha: 'ESQ 1º · +1 série só esq · última à falha' },
+    ]
+  },
+  infA: { nome: 'Inf A', titulo: 'Quadríceps e posteriores', subtitulo: '', cor: C.accent,
+    exercicios: [
+      { id: 'agach_smith_pa', nome: 'Agachamento no Smith', series: '3x6-8', rir: '2/1/1', descanso: '3min', principal: true, falha: '' },
+      { id: 'leg_press_uni_90', nome: 'Leg press unilateral sentado 90°', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
+      { id: 'terra_romeno', nome: 'Stiff / terra romeno', series: '3x6-8', rir: '2/2/1', descanso: '2-3min', principal: true, falha: 'Sem falha' },
+      { id: 'extensora_bil', nome: 'Cadeira extensora', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
+      { id: 'flexora_sentada', nome: 'Flexora sentada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
+      { id: 'pant_sent_pa', nome: 'Panturrilha sentada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última à falha, sem travar' },
+      { id: 'crunch_cabo_pa', nome: 'Crunch ajoelhado no cabo', series: '2x6-8', rir: '1/0', descanso: '60-90s', principal: false, falha: 'Última série à falha' },
+    ]
+  },
+  supB: { nome: 'Sup B', titulo: 'Ombros e costas + braços', subtitulo: 'Braços: esquerdo primeiro', cor: C.blue,
+    exercicios: [
+      { id: 'desenv_maq_uni', nome: 'Desenvolvimento em máquina unilateral', series: '3x6-8', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'Braços juntos, cada lado no seu peso' },
+      { id: 'puxada_uni_cabo', nome: 'Puxada alta unilateral no cabo', series: '3x6-8/braço', rir: '2/1/1', descanso: '2-3min', principal: true, falha: '' },
+      { id: 'supino_incl_maq_pa', nome: 'Supino inclinado em máquina', series: '3x6-8', rir: '2/1/1', descanso: '2min', principal: true, falha: '' },
+      { id: 'remada_uni_cabo', nome: 'Remada unilateral na polia baixa (cabo)', series: '3x6-8/braço', rir: '2/1/1', descanso: '2min', principal: true, falha: '' },
+      { id: 'elev_lat_uni_pb', nome: 'Elevação lateral unilateral no cross (cabo)', series: '2x6-8/braço', rir: '1/0', descanso: '60-90s', principal: false, falha: 'ESQ 1º · última à falha' },
+      { id: 'rosca_incl_pa', nome: 'Rosca inclinada com halteres', series: '2x6-8', rir: '1/0', descanso: '90s', principal: false, falha: 'Cada braço no seu halter · se o esquerdo travar, a série acaba' },
+      { id: 'triceps_overhead_uni', nome: 'Tríceps acima da cabeça unilateral no cabo', series: '2x6-8/braço', rir: '1/0', descanso: '90s', principal: false, falha: 'ESQ 1º · última à falha' },
+    ]
+  },
+  infB: { nome: 'Inf B', titulo: 'Glúteos e posteriores', subtitulo: '', cor: C.accent,
+    exercicios: [
+      { id: 'hip_thrust_pb', nome: 'Hip thrust', series: '3x6-8', rir: '2/1/1', descanso: '3min', principal: true, falha: '' },
+      { id: 'bulgaro_halt', nome: 'Agachamento búlgaro', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
+      { id: 'flexora_deit_pb', nome: 'Flexora deitada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
+      { id: 'extensora_bil', nome: 'Cadeira extensora', series: '2x6-8', rir: '1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
+      { id: 'pant_leg_press', nome: 'Panturrilha no leg press', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última à falha, sem travar' },
+      { id: 'pallof_pb', nome: 'Pallof press no cabo (2s de sustentação)', series: '2x6-8/lado', rir: '2/1', descanso: '60s', principal: false, falha: '' },
+    ]
+  },
+};
+const ORDEM = ['supA','infA','supB','infB'];
+const treinoDef = (k) => SPLIT[k] || SPLIT_ANTERIOR[k] || {};
+const nomeExercicio = (id) => [...Object.values(SPLIT), ...Object.values(SPLIT_ANTERIOR)].flatMap(d => d.exercicios).find(e => e.id === id)?.nome || id;
+const foiTreinado = (r) => !!r && (r.concluido || Object.values(r.exercicios || {}).some(v => v?.feito));
+// Próximo treino da sequência: o seguinte ao último treino feito antes de hoje
+const proximoTreinoKey = (registros, hojeStr) => {
+  const ult = Object.entries(registros || {})
+    .filter(([k, r]) => k.startsWith('reg:') && k < `reg:${hojeStr}` && ORDEM.includes(r?.diaKey) && foiTreinado(r))
+    .sort((a, b) => b[0].localeCompare(a[0]))[0];
+  if (!ult) return ORDEM[0];
+  return ORDEM[(ORDEM.indexOf(ult[1].diaKey) + 1) % ORDEM.length];
+};
+
 const DIAS_KEY = ['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
 const DIAS_LABEL = { domingo:'Dom',segunda:'Seg',terca:'Ter',quarta:'Qua',quinta:'Qui',sexta:'Sex',sabado:'Sáb' };
-const COMPOSTOS = ['leg_press_uni_90','agach_smith_pa','supino_reto_maq_uni','supino_incl_smith_pb','puxada_uni_cabo','puxada_pronada_pb','bulgaro_halt','hip_thrust_pb','terra_romeno','desenv_maq_uni','remada_uni_pb','remada_t_pb'];
+const COMPOSTOS = ['supino_reto_maq_uni','remada_t_pb','supino_incl_smith_pb','puxada_pronada_pb','agach_smith_pa','leg_press_uni_90','terra_romeno','desenv_maq_uni','puxada_uni_cabo','supino_incl_maq_pa','remada_uni_cabo','hip_thrust_pb','bulgaro_halt'];
 
 const HISTORICO_PESO_INICIAL = [
   {data:"2026-01-05",peso:"99.2",gordura:"32.3",muscular:"63.79",visceral:"15.9",agua:"48.9",tmb:"1820",fonte:"relax"},
@@ -104,7 +164,7 @@ const HISTORICO_PESO_INICIAL = [
   {data:"2026-06-27",peso:"76.8",gordura:"13.8",muscular:"38.1",visceral:"4",agua:"48.7",tmb:"1800",fonte:"inbody"},
 ];
 
-const CICLO_INICIO = new Date('2026-10-14');
+const CICLO_INICIO = new Date('2026-12-11T12:00:00');
 const CICLO_SEMANAS = 8;
 
 const dateKey = (d = new Date()) => {
@@ -329,16 +389,21 @@ export default function App() {
   }
 
   const hoje = dateKey();
-  const diaKey = getDiaKey();
-  const treino = SPLIT[diaKey];
   const regKey = `reg:${hoje}`;
   const regRaw = registros[regKey] || {};
   // Proteção final: se a data não bater com hoje, trata como vazio
   const regHoje = (regRaw.data && String(regRaw.data).slice(0,10) === hoje) ? regRaw : {};
+  // Treino do dia: o que já foi aberto hoje, ou o próximo da sequência
+  const diaKey = ORDEM.includes(regHoje.diaKey) ? regHoje.diaKey : proximoTreinoKey(registros, hoje);
+  const treino = SPLIT[diaKey];
+  const trocarTreino = (k) => {
+    if (k === diaKey) return;
+    salvarRegistro(regKey, { exercicios: regHoje.exercicios || {}, checkin: regHoje.checkin || {}, cardio: regHoje.cardio || {}, horaInicio: regHoje.horaInicio || new Date().toISOString(), diaKey: k, concluido: false });
+  };
 
   return (
     <div style={{ background: C.bg, minHeight: '100vh', fontFamily: 'Inter, system-ui, sans-serif', color: C.text, maxWidth: 430, margin: '0 auto', position: 'relative', paddingBottom: 80 }}>
-      {aba === 'hoje'      && <TelaHoje treino={treino} diaKey={diaKey} regKey={regKey} regHoje={regHoje} registros={registros} salvarRegistro={salvarRegistro} iniciarTimer={iniciarTimer} pesoHist={pesoHist} salvarPeso={salvarPeso} />}
+      {aba === 'hoje'      && <TelaHoje key={diaKey} treino={treino} diaKey={diaKey} trocarTreino={trocarTreino} regKey={regKey} regHoje={regHoje} registros={registros} salvarRegistro={salvarRegistro} iniciarTimer={iniciarTimer} pesoHist={pesoHist} salvarPeso={salvarPeso} />}
       {aba === 'corpo'     && <TelaCorpo pesoHist={pesoHist} salvarPeso={salvarPeso} refeicoesHoje={refeicoes[dateKey()] || []} salvarRefeicao={salvarRefeicao} deletarRefeicao={deletarRefeicao} />}
       {aba === 'progresso' && <TelaProgresso registros={registros} />}
       {aba === 'historico' && <TelaHistorico historicoTreinos={historicoTreinos} />}
@@ -374,7 +439,7 @@ function Nav({ aba, setAba }) {
 }
 
 // ─── TELA HOJE ──────────────────────────────────────────────────
-function TelaHoje({ treino, diaKey, regKey, regHoje, registros, salvarRegistro, iniciarTimer, pesoHist, salvarPeso }) {
+function TelaHoje({ treino, diaKey, trocarTreino, regKey, regHoje, registros, salvarRegistro, iniciarTimer, pesoHist, salvarPeso }) {
   const [expandido, setExpandido] = useState(null);
 
   // Estado inicial dos exercícios: se já existe registro de hoje (carga preenchida
@@ -511,6 +576,20 @@ function TelaHoje({ treino, diaKey, regKey, regHoje, registros, salvarRegistro, 
           <div style={{ height: 2, background: treino.cor, borderRadius: 1, width: `${pct}%`, transition: 'width 0.4s' }}/>
         </div>
       </div>
+
+      <div style={{ display: 'flex', gap: 6, padding: '12px 20px 0' }}>
+        {ORDEM.map(k => (
+          <button key={k} onClick={() => trocarTreino(k)}
+            style={{ flex: 1, padding: '7px 0', borderRadius: 8, border: `1px solid ${k === diaKey ? SPLIT[k].cor : C.border}`, background: k === diaKey ? C.card2 : 'transparent', color: k === diaKey ? SPLIT[k].cor : C.muted, fontSize: 12, fontWeight: 700, cursor: 'pointer' }}>
+            {SPLIT[k].nome}
+          </button>
+        ))}
+      </div>
+      {semanaAtual() === 1 && (
+        <div style={{ margin: '10px 20px 0', background: C.blueDim, border: '1px solid rgba(88,196,246,0.3)', borderRadius: 12, padding: '10px 14px' }}>
+          <p style={{ fontSize: 12, color: C.blue, margin: 0, fontWeight: 600 }}>Semana de deload: 2 séries por exercício, parando com 3 ou 4 repetições sobrando. Sem falha.</p>
+        </div>
+      )}
 
       <div style={{ margin: '14px 20px 0', background: C.card, borderRadius: 16, padding: '14px 16px', border: `1px solid ${C.border}` }}>
         <p style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.muted, margin: '0 0 10px' }}>Check-in</p>
@@ -832,7 +911,7 @@ function TelaHistorico({ historicoTreinos }) {
 
   if (selecionado) {
     const t = selecionado;
-    const treino = SPLIT[t.dia_key] || {};
+    const treino = treinoDef(t.dia_key);
     const exerciciosFeitos = Object.entries(t.exercicios || {}).filter(([, v]) => v?.feito);
     const exerciciosComCarga = Object.entries(t.exercicios || {}).filter(([, v]) => v?.carga);
     return (
@@ -874,7 +953,7 @@ function TelaHistorico({ historicoTreinos }) {
             <p style={{ fontSize: 10, color: C.muted, margin: '0 0 10px', textTransform: 'uppercase', letterSpacing: '0.1em' }}>Cargas registradas</p>
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
               {exerciciosComCarga.map(([id, v]) => {
-                const nomeEx = Object.values(SPLIT).flatMap(d => d.exercicios).find(e => e.id === id)?.nome || id;
+                const nomeEx = nomeExercicio(id);
                 return (
                   <div key={id} style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', paddingBottom: 8, borderBottom: `1px solid ${C.border}` }}>
                     <span style={{ fontSize: 13, color: C.text }}>{nomeEx}</span>
@@ -927,7 +1006,7 @@ function TelaHistorico({ historicoTreinos }) {
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
           {historicoTreinos.map(t => {
-            const treino = SPLIT[t.dia_key] || {};
+            const treino = treinoDef(t.dia_key);
             const feitos = Object.values(t.exercicios || {}).filter(v => v?.feito).length;
             const total = treino.exercicios?.length || 0;
             const temCardio = !!t.cardio?.tipo;
@@ -1512,7 +1591,7 @@ function TelaCiclo({ registros, setAba, historicoTreinos }) {
     if (hist.length < 3) return;
     const ult3 = hist.slice(-3);
     if (ult3[0].carga === ult3[1].carga && ult3[1].carga === ult3[2].carga) {
-      const nomeEx = Object.values(SPLIT).flatMap(d => d.exercicios).find(e => e.id === exId)?.nome || exId;
+      const nomeEx = nomeExercicio(exId);
       estagnados.push({ nome: nomeEx, carga: ult3[2].carga, rirZero: ult3.filter(h => h.rir === '0' || h.rir === '0-1').length });
     }
   });
@@ -1520,41 +1599,18 @@ function TelaCiclo({ registros, setAba, historicoTreinos }) {
   const motivosForte = [semana >= CICLO_SEMANAS - 1, estagnados.length >= 2, estagnados.some(e => e.rirZero >= 2)].filter(Boolean).length;
   const trocar = motivosForte >= 2;
 
-  // Descobre qual data corresponde a cada dia da semana
-  const hoje = new Date();
-  const diaHojeIdx = hoje.getDay(); // 0=dom
-
-  const getDatasemana = (diaKey) => {
-    const idx = DIAS_KEY.indexOf(diaKey);
-    const diff = idx - diaHojeIdx;
-    const d = new Date(hoje);
-    d.setDate(d.getDate() + diff);
-    return d.toISOString().split('T')[0];
-  };
-
-  const handleDiaClick = (dia) => {
-    const ehHoje = getDiaKey() === dia;
-    if (ehHoje) return;
-
-    const dataDia = getDatasemana(dia);
-    const isPast = dataDia < dateKey();
-
-    if (isPast) {
-      const temHistorico = historicoTreinos.some(t => t.data === dataDia);
-      if (temHistorico) {
-        setAba('historico');
-        return;
-      }
-    }
-
-    // Futuro ou passado sem histórico — mostra preview
-    setPreviewDia(previewDia === dia ? null : dia);
-  };
+  const hojeStr = dateKey();
+  const regHojeC = registros[`reg:${hojeStr}`];
+  const keyHoje = ORDEM.includes(regHojeC?.diaKey) ? regHojeC.diaKey : null;
+  const proximo = proximoTreinoKey(registros, hojeStr);
+  const ultimaVez = (k) => entradas.filter(([key, r]) => r?.diaKey === k && foiTreinado(r)).map(([key]) => key.replace('reg:', '')).sort().pop();
+  const fmt = (d) => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric' });
+  const fimCiclo = new Date(CICLO_INICIO.getTime() + CICLO_SEMANAS * 7 * 864e5);
 
   return (
     <div style={{ padding: '24px 20px 0' }}>
       <p style={{ fontSize: 11, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.muted, margin: 0 }}>Mesociclo atual</p>
-      <h1 style={{ fontSize: 28, fontWeight: 800, margin: '4px 0 14px', letterSpacing: '-0.02em' }}>Ciclo A/B/C</h1>
+      <h1 style={{ fontSize: 28, fontWeight: 800, margin: '4px 0 14px', letterSpacing: '-0.02em' }}>Superior / Inferior</h1>
 
       <div style={{ background: C.card, borderRadius: 20, padding: '20px', border: `1px solid ${C.border}`, display: 'flex', alignItems: 'center', gap: 16 }}>
         <div style={{ position: 'relative', width: 120, height: 120, flexShrink: 0 }}>
@@ -1570,60 +1626,54 @@ function TelaCiclo({ registros, setAba, historicoTreinos }) {
         </div>
         <div>
           <p style={{ fontSize: 12, color: C.muted, margin: '0 0 3px' }}>Início</p>
-          <p style={{ fontSize: 14, fontWeight: 600, margin: '0 0 10px', color: C.text }}>29 jun 2026</p>
+          <p style={{ fontSize: 14, fontWeight: 600, margin: '0 0 10px', color: C.text }}>{fmt(CICLO_INICIO)}</p>
           <p style={{ fontSize: 12, color: C.muted, margin: '0 0 3px' }}>Fim previsto</p>
-          <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: C.text }}>28 set 2026</p>
+          <p style={{ fontSize: 14, fontWeight: 600, margin: 0, color: C.text }}>{fmt(fimCiclo)}</p>
         </div>
       </div>
 
       <div style={{ marginTop: 8, background: trocar ? 'rgba(239,68,68,0.06)' : C.accentDim, border: `1px solid ${trocar ? 'rgba(239,68,68,0.3)' : 'rgba(200,241,53,0.2)'}`, borderRadius: 12, padding: '12px 14px', display: 'flex', alignItems: 'center', gap: 10 }}>
         <span style={{ fontSize: 18 }}>{trocar ? '⚠️' : '✓'}</span>
         <p style={{ fontSize: 13, color: trocar ? C.danger : C.accent, margin: 0, fontWeight: 500 }}>
-          {trocar ? `${estagnados.length} exercício(s) estagnado(s) — considere trocar o split` : 'Ciclo saudável — continue registrando'}
+          {trocar ? `${estagnados.length} exercício(s) estagnado(s) — considere trocar a série` : 'Ciclo saudável — continue registrando'}
         </p>
       </div>
 
       <div style={{ marginTop: 14 }}>
-        <p style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.muted, margin: '0 0 8px' }}>Divisão semanal</p>
-        {DIAS_KEY.map(dia => {
+        <p style={{ fontSize: 10, letterSpacing: '0.15em', textTransform: 'uppercase', color: C.muted, margin: '0 0 8px' }}>Sequência de treinos</p>
+        {ORDEM.map(dia => {
           const t = SPLIT[dia];
-          const ehHoje = getDiaKey() === dia;
-          const dataDia = getDatasemana(dia);
-          const isPast = dataDia < dateKey();
-          const temHistorico = isPast && historicoTreinos.some(h => h.data === dataDia);
-          const isFuture = dataDia > dateKey();
+          const ehHoje = keyHoje === dia;
+          const ehProximo = !keyHoje && proximo === dia;
+          const ult = ultimaVez(dia);
           const aberto = previewDia === dia;
 
           return (
             <div key={dia}>
               <div
-                onClick={() => handleDiaClick(dia)}
+                onClick={() => setPreviewDia(aberto ? null : dia)}
                 style={{
                   display: 'flex', alignItems: 'center', gap: 12, padding: '11px 10px',
                   borderBottom: `1px solid ${C.border}`,
-                  background: ehHoje ? C.accentDim : 'transparent',
-                  borderRadius: ehHoje ? 8 : 0,
-                  cursor: ehHoje ? 'default' : 'pointer',
+                  background: (ehHoje || ehProximo) ? C.accentDim : 'transparent',
+                  borderRadius: (ehHoje || ehProximo) ? 8 : 0,
+                  cursor: 'pointer',
                 }}>
-                <span style={{ fontSize: 12, color: C.muted, width: 30 }}>{DIAS_LABEL[dia]}</span>
-                <span style={{ fontSize: 13, fontWeight: 800, color: t.cor, width: 28 }}>{t.nome}</span>
-                <span style={{ fontSize: 13, color: ehHoje ? C.text : C.muted, flex: 1 }}>{t.titulo}</span>
+                <span style={{ fontSize: 13, fontWeight: 800, color: t.cor, width: 44 }}>{t.nome}</span>
+                <div style={{ flex: 1, minWidth: 0 }}>
+                  <span style={{ fontSize: 13, color: (ehHoje || ehProximo) ? C.text : C.muted }}>{t.titulo}</span>
+                  <p style={{ fontSize: 10, color: C.muted2, margin: '2px 0 0' }}>{ult ? `Último: ${ult.slice(8,10)}/${ult.slice(5,7)}` : 'Ainda não feito'}</p>
+                </div>
                 {ehHoje && <span style={{ fontSize: 10, color: C.accent, fontWeight: 700 }}>hoje</span>}
-                {temHistorico && !ehHoje && (
-                  <span style={{ fontSize: 10, color: C.blue, fontWeight: 600, display: 'flex', alignItems: 'center', gap: 3 }}>
-                    ver <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2"><polyline points="9 18 15 12 9 6"/></svg>
-                  </span>
-                )}
-                {!ehHoje && !temHistorico && (
-                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={C.muted2} strokeWidth="2"
-                    style={{ transform: aberto ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}>
-                    <polyline points="6 9 12 15 18 9"/>
-                  </svg>
-                )}
+                {ehProximo && <span style={{ fontSize: 10, color: C.accent, fontWeight: 700 }}>próximo</span>}
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke={C.muted2} strokeWidth="2"
+                  style={{ transform: aberto ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s', flexShrink: 0 }}>
+                  <polyline points="6 9 12 15 18 9"/>
+                </svg>
               </div>
 
               {/* Preview do treino */}
-              {aberto && !temHistorico && (
+              {aberto && (
                 <div style={{ background: C.card2, borderRadius: '0 0 10px 10px', padding: '10px 14px', marginBottom: 2 }}>
                   <p style={{ fontSize: 10, color: t.cor, margin: '0 0 8px', textTransform: 'uppercase', letterSpacing: '0.1em', fontWeight: 700 }}>{t.nome} — {t.titulo}</p>
                   {t.exercicios.map((ex, i) => (
