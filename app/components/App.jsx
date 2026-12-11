@@ -124,7 +124,7 @@ const SPLIT = {
   infB: { nome: 'Inf B', titulo: 'Glúteos e posteriores', subtitulo: '', cor: C.accent,
     exercicios: [
       { id: 'hip_thrust_pb', nome: 'Hip thrust', series: '3x6-8', rir: '2/1/1', descanso: '3min', principal: true, falha: '' },
-      { id: 'bulgaro_halt', nome: 'Agachamento búlgaro', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
+      { id: 'bulgaro_halt', nome: 'Agachamento búlgaro na máquina (unilateral)', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
       { id: 'flexora_deit_pb', nome: 'Flexora deitada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
       { id: 'extensora_bil', nome: 'Cadeira extensora', series: '2x6-8', rir: '1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
       { id: 'pant_leg_press', nome: 'Panturrilha no leg press', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última à falha, sem travar' },
