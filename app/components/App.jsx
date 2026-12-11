@@ -164,7 +164,7 @@ const HISTORICO_PESO_INICIAL = [
   {data:"2026-06-27",peso:"76.8",gordura:"13.8",muscular:"38.1",visceral:"4",agua:"48.7",tmb:"1800",fonte:"inbody"},
 ];
 
-const CICLO_INICIO = new Date('2026-12-11T12:00:00');
+const CICLO_INICIO = new Date('2026-12-20T00:00:00');
 const CICLO_SEMANAS = 8;
 
 const dateKey = (d = new Date()) => {
@@ -174,6 +174,7 @@ const dateKey = (d = new Date()) => {
   return `${year}-${month}-${day}`;
 };
 const getDiaKey = (d = new Date()) => DIAS_KEY[d.getDay()];
+const emDeload = () => new Date() < CICLO_INICIO;
 const semanaAtual = () => Math.max(1, Math.floor((new Date() - CICLO_INICIO) / (7 * 864e5)) + 1);
 const parseNum = (s) => { const m = String(s||'').replace('+','').match(/-?\d+(\.\d+)?/); return m ? +m[0] : null; };
 
@@ -585,7 +586,7 @@ function TelaHoje({ treino, diaKey, trocarTreino, regKey, regHoje, registros, sa
           </button>
         ))}
       </div>
-      {semanaAtual() === 1 && (
+      {emDeload() && (
         <div style={{ margin: '10px 20px 0', background: C.blueDim, border: '1px solid rgba(88,196,246,0.3)', borderRadius: 12, padding: '10px 14px' }}>
           <p style={{ fontSize: 12, color: C.blue, margin: 0, fontWeight: 600 }}>Semana de deload: 2 séries por exercício, parando com 3 ou 4 repetições sobrando. Sem falha.</p>
         </div>
@@ -1575,7 +1576,7 @@ function TelaProgresso({ registros }) {
 
 // ─── TELA CICLO ──────────────────────────────────────────────────
 function TelaCiclo({ registros, setAba, historicoTreinos }) {
-  const semana = semanaAtual();
+  const semana = emDeload() ? 0 : semanaAtual();
   const pct = Math.min(100, Math.round((semana / CICLO_SEMANAS) * 100));
   const r = 54; const circ = 2 * Math.PI * r;
   const entradas = Object.entries(registros);
@@ -1621,7 +1622,7 @@ function TelaCiclo({ registros, setAba, historicoTreinos }) {
           </svg>
           <div style={{ position: 'absolute', inset: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center' }}>
             <span style={{ fontSize: 34, fontWeight: 900, color: C.text, lineHeight: 1 }}>{semana}</span>
-            <span style={{ fontSize: 11, color: C.muted }}>de {CICLO_SEMANAS}</span>
+            <span style={{ fontSize: 11, color: C.muted }}>{emDeload() ? 'deload' : `de ${CICLO_SEMANAS}`}</span>
           </div>
         </div>
         <div>
