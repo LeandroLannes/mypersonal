@@ -102,8 +102,8 @@ const SPLIT = {
   infA: { nome: 'Inf A', titulo: 'Quadríceps e posteriores', subtitulo: '', cor: C.accent,
     exercicios: [
       { id: 'agach_smith_pa', nome: 'Agachamento no Smith', series: '3x6-8', rir: '2/1/1', descanso: '3min', principal: true, falha: '' },
-      { id: 'leg_press_uni_90', nome: 'Leg press unilateral sentado 90°', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
       { id: 'afundo_smith', nome: 'Afundo estático no Smith (por perna)', series: '3x6-8', rir: '2/2/1', descanso: '2-3min', principal: true, falha: 'Sem falha, esq 1º' },
+      { id: 'leg_press_uni_90', nome: 'Leg press unilateral sentado 90°', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
       { id: 'extensora_bil', nome: 'Cadeira extensora', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
       { id: 'flexora_sentada', nome: 'Flexora sentada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
       { id: 'pant_sent_pa', nome: 'Panturrilha sentada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última à falha, sem travar' },
