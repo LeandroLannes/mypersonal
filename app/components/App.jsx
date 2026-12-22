@@ -103,7 +103,7 @@ const SPLIT = {
     exercicios: [
       { id: 'agach_smith_pa', nome: 'Agachamento no Smith', series: '3x6-8', rir: '2/1/1', descanso: '3min', principal: true, falha: '' },
       { id: 'leg_press_uni_90', nome: 'Leg press unilateral sentado 90°', series: '3x6-8/perna', rir: '2/1/1', descanso: '2-3min', principal: true, falha: 'ESQ 1º' },
-      { id: 'hiperext_45', nome: 'Hiperextensão no banco 45°', series: '3x6-8', rir: '2/2/1', descanso: '2min', principal: true, falha: 'Sem falha' },
+      { id: 'leg_press_bil', nome: 'Leg press horizontal', series: '3x6-8', rir: '2/2/1', descanso: '2-3min', principal: true, falha: 'Sem falha' },
       { id: 'extensora_bil', nome: 'Cadeira extensora', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
       { id: 'flexora_sentada', nome: 'Flexora sentada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última série à falha' },
       { id: 'pant_sent_pa', nome: 'Panturrilha sentada', series: '3x6-8', rir: '1/1/0', descanso: '90s', principal: false, falha: 'Última à falha, sem travar' },
@@ -147,7 +147,7 @@ const proximoTreinoKey = (registros, hojeStr) => {
 
 const DIAS_KEY = ['domingo','segunda','terca','quarta','quinta','sexta','sabado'];
 const DIAS_LABEL = { domingo:'Dom',segunda:'Seg',terca:'Ter',quarta:'Qua',quinta:'Qui',sexta:'Sex',sabado:'Sáb' };
-const COMPOSTOS = ['supino_reto_maq_uni','remada_t_pb','supino_incl_smith_pb','puxada_pronada_pb','agach_smith_pa','leg_press_uni_90','desenv_maq_uni','puxada_uni_cabo','supino_incl_maq_pa','remada_uni_cabo','hip_thrust_pb','bulgaro_halt'];
+const COMPOSTOS = ['supino_reto_maq_uni','remada_t_pb','supino_incl_smith_pb','puxada_pronada_pb','agach_smith_pa','leg_press_uni_90','leg_press_bil','desenv_maq_uni','puxada_uni_cabo','supino_incl_maq_pa','remada_uni_cabo','hip_thrust_pb','bulgaro_halt'];
 
 const HISTORICO_PESO_INICIAL = [
   {data:"2026-01-05",peso:"99.2",gordura:"32.3",muscular:"63.79",visceral:"15.9",agua:"48.9",tmb:"1820",fonte:"relax"},
